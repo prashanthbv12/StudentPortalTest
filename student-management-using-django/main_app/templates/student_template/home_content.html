@@ -134,18 +134,23 @@ $(document).ready(function(){
       datasets: [
         {
           data: [{{percent_present}}, {{percent_absent}}],
-          backgroundColor : ['#00a65a','#f56954'],
+          backgroundColor : ['#11998e','#ee0979'],
+          borderColor: '#fff',
+          borderWidth: 3,
+          hoverOffset: 8,
         }
       ]
     }
     var donutOptions     = {
       maintainAspectRatio : false,
       responsive : true,
+      legend: { position: 'bottom', labels: { fontStyle: 'bold' } },
+      cutoutPercentage: 60,
     }
     var attendanceData = new Chart(attendanceDataCanvas, {
       type: 'doughnut',
       data: donutData,
-      options: donutOptions      
+      options: donutOptions
     });
 
     //attendanceStatistics
@@ -155,25 +160,19 @@ var areaChartData = {
     datasets: [
     {
         label               : 'Present In Class',
-        backgroundColor     : 'rgba(60,141,188,0.9)',
-        borderColor         : 'rgba(60,141,188,0.8)',
-        pointRadius          : false,
-        pointColor          : '#3b8bba',
-        pointStrokeColor    : 'rgba(60,141,188,1)',
-        pointHighlightFill  : '#fff',
-        pointHighlightStroke: 'rgba(60,141,188,1)',
+        backgroundColor     : '#2575fc',
+        borderColor         : 'transparent',
+        borderRadius        : 6,
+        maxBarThickness     : 32,
         data                : data_present
       },
 
       {
         label               : 'Absent In Class',
-        backgroundColor     : 'rgba(210, 214, 222, 1)',
-        borderColor         : 'rgba(210, 214, 222, 1)',
-        pointRadius         : false,
-        pointColor          : 'rgba(210, 214, 222, 1)',
-        pointStrokeColor    : '#c1c7d1',
-        pointHighlightFill  : '#fff',
-        pointHighlightStroke: 'rgba(220,220,220,1)',
+        backgroundColor     : '#ee0979',
+        borderColor         : 'transparent',
+        borderRadius        : 6,
+        maxBarThickness     : 32,
         data                : data_absent
       },
     ]
@@ -185,11 +184,16 @@ barChartData.datasets[0] = temp
 var barChartOptions = {
   responsive              : true,
   maintainAspectRatio     : false,
-  datasetFill             : false
+  datasetFill             : false,
+  legend: { position: 'top', labels: { fontStyle: 'bold' } },
+  scales: {
+    xAxes: [{ gridLines: { display: false } }],
+    yAxes: [{ ticks: { beginAtZero: true }, gridLines: { color: 'rgba(0,0,0,0.05)' } }]
+  }
 }
 
 var barChart = new Chart(barChartCanvas, {
-  type: 'bar', 
+  type: 'bar',
   data: barChartData,
   options: barChartOptions
 })

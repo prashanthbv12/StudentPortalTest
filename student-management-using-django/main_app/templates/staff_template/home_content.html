@@ -123,7 +123,10 @@
             datasets: [
               {
                 data:[{{total_attendance}}, {{total_leave}}],
-                backgroundColor : ['#00a65a', '#f39c12',],
+                backgroundColor : ['#11998e', '#f7971e'],
+                borderColor: '#fff',
+                borderWidth: 3,
+                hoverOffset: 8,
               }
             ]
           }
@@ -132,56 +135,51 @@
         var pieOptions     = {
           maintainAspectRatio : false,
           responsive : true,
+          legend: { position: 'bottom', labels: { fontStyle: 'bold' } },
+          cutoutPercentage: 55,
         }
         //Create pie or douhnut chart
         // You can switch between pie and douhnut using the method below.
         var pieChart = new Chart(pieChartCanvas, {
-          type: 'pie',
+          type: 'doughnut',
           data: pieData,
-          options: pieOptions      
+          options: pieOptions
         });
 
         var subject_list = {{ subject_list|safe|escape }};
         var attendance_list = {{ attendance_list }};
-  
-            var barChartData = {
+
+        var barChartCanvas = $('#barChart').get(0).getContext('2d')
+        var barGradient = barChartCanvas.createLinearGradient(0, 0, 0, 250)
+        barGradient.addColorStop(0, '#11998e')
+        barGradient.addColorStop(1, '#38ef7d')
+
+        var barChartData = {
       labels  : subject_list,
       datasets: [
       {
         label               : 'Attendance Per Subject',
-        backgroundColor     : '#6c757d',
-        borderColor         : 'rgba(60,141,188,0.8)',
-        pointRadius          : false,
-        pointColor          : '#3b8bba',
-        pointStrokeColor    : 'rgba(60,141,188,1)',
-        pointHighlightFill  : '#fff',
-        pointHighlightStroke: 'rgba(60,141,188,1)',
+        backgroundColor     : barGradient,
+        borderColor         : 'transparent',
+        borderRadius        : 8,
+        maxBarThickness     : 42,
         data                : attendance_list
-      }, 
-      
+      },
       ]
     }
-        var barChartCanvas = $('#barChart').get(0).getContext('2d')
-        var temp0 = barChartData.datasets[0]
-        //var temp1 = areaChartData.datasets[1]
-        barChartData.datasets[0] = temp0
-       // barChartData.datasets[1] = temp0
-    
+
     var stackedBarChartOptions = {
       responsive              : true,
       maintainAspectRatio     : false,
+      legend: { display: false },
       scales: {
-        xAxes: [{
-          stacked: true,
-        }],
-        yAxes: [{
-          stacked: true
-        }]
+        xAxes: [{ gridLines: { display: false } }],
+        yAxes: [{ ticks: { beginAtZero: true }, gridLines: { color: 'rgba(0,0,0,0.05)' } }]
       }
     }
-    
+
         var barChart = new Chart(barChartCanvas, {
-          type: 'bar', 
+          type: 'bar',
           data: barChartData,
           options: stackedBarChartOptions
         })

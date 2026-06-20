@@ -1,0 +1,335 @@
+/* ============================================================
+   Vibrant gradient theme layer for the College Management System.
+   Loaded AFTER AdminLTE so these rules override the stock look.
+   Touch nothing in the markup beyond loading this file.
+   ============================================================ */
+
+:root {
+    --brand-1: #6a11cb;   /* purple */
+    --brand-2: #2575fc;   /* blue   */
+    --accent-green-1: #11998e;
+    --accent-green-2: #38ef7d;
+    --accent-orange-1: #f7971e;
+    --accent-orange-2: #ffd200;
+    --accent-pink-1: #ee0979;
+    --accent-pink-2: #ff6a00;
+    --accent-cyan-1: #36d1dc;
+    --accent-cyan-2: #5b86e5;
+    --card-radius: 16px;
+    --soft-shadow: 0 10px 30px rgba(31, 38, 135, 0.12);
+    --soft-shadow-hover: 0 18px 40px rgba(31, 38, 135, 0.22);
+}
+
+/* ---------- Global type & background ---------- */
+body,
+.wrapper {
+    font-family: 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+}
+
+.content-wrapper {
+    background: #f4f6fb;
+}
+
+/* page title */
+.content-header h1 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* ---------- Top navbar ---------- */
+.main-header.navbar {
+    background: linear-gradient(90deg, var(--brand-1) 0%, var(--brand-2) 100%) !important;
+    border: none;
+    box-shadow: 0 4px 18px rgba(37, 117, 252, 0.25);
+}
+
+.main-header .nav-link,
+.main-header .nav-link i {
+    color: #fff !important;
+}
+
+/* ---------- Sidebar ---------- */
+.main-sidebar {
+    background: #1b1f3b;
+    box-shadow: 4px 0 18px rgba(0, 0, 0, 0.15);
+}
+
+.brand-link {
+    background: rgba(0, 0, 0, 0.2) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.sidebar .nav-sidebar .nav-link {
+    border-radius: 10px;
+    margin: 2px 8px;
+    transition: all 0.2s ease;
+}
+
+.sidebar .nav-sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(3px);
+}
+
+.sidebar .nav-sidebar .nav-link.active {
+    background: linear-gradient(90deg, var(--brand-1), var(--brand-2)) !important;
+    box-shadow: 0 6px 16px rgba(37, 117, 252, 0.45);
+    color: #fff !important;
+}
+
+/* ---------- Stat boxes (small-box) ---------- */
+.small-box {
+    border-radius: var(--card-radius);
+    box-shadow: var(--soft-shadow);
+    border: none;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    color: #fff;
+}
+
+.small-box:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--soft-shadow-hover);
+}
+
+.small-box > .inner {
+    padding: 18px;
+}
+
+.small-box h3 {
+    font-weight: 800;
+    font-size: 2.4rem;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.small-box .icon {
+    opacity: 0.35;
+    transition: transform 0.3s ease;
+}
+
+.small-box:hover .icon {
+    transform: scale(1.15) rotate(-6deg);
+}
+
+/* Recolour the four AdminLTE state classes with gradients */
+.small-box.bg-info {
+    background: linear-gradient(135deg, var(--accent-cyan-1), var(--accent-cyan-2)) !important;
+}
+.small-box.bg-success {
+    background: linear-gradient(135deg, var(--accent-green-1), var(--accent-green-2)) !important;
+}
+.small-box.bg-warning {
+    background: linear-gradient(135deg, var(--accent-orange-1), var(--accent-orange-2)) !important;
+}
+.small-box.bg-danger {
+    background: linear-gradient(135deg, var(--accent-pink-1), var(--accent-pink-2)) !important;
+}
+
+.small-box-footer {
+    background: rgba(0, 0, 0, 0.12);
+    border-bottom-left-radius: var(--card-radius);
+    border-bottom-right-radius: var(--card-radius);
+    transition: background 0.2s ease;
+}
+.small-box-footer:hover {
+    background: rgba(0, 0, 0, 0.22);
+    color: #fff;
+}
+
+/* ---------- Info boxes (used on some pages) ---------- */
+.info-box {
+    border-radius: var(--card-radius);
+    box-shadow: var(--soft-shadow);
+    border: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.info-box:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--soft-shadow-hover);
+}
+
+/* ---------- Cards / panels ---------- */
+.card {
+    border: none;
+    border-radius: var(--card-radius);
+    box-shadow: var(--soft-shadow);
+    transition: box-shadow 0.25s ease;
+}
+.card:hover {
+    box-shadow: var(--soft-shadow-hover);
+}
+
+.card-header {
+    border-top-left-radius: var(--card-radius) !important;
+    border-top-right-radius: var(--card-radius) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    background: #fff;
+}
+
+.card-header .card-title {
+    font-weight: 700;
+    color: #2b2f54;
+}
+
+/* Coloured card variants get a gradient header strip */
+.card.card-secondary > .card-header,
+.card.card-primary > .card-header {
+    background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+    color: #fff;
+}
+.card.card-secondary > .card-header .card-title,
+.card.card-primary > .card-header .card-title,
+.card.card-secondary > .card-header .btn-tool,
+.card.card-primary > .card-header .btn-tool {
+    color: #fff !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+    box-shadow: 0 6px 16px rgba(37, 117, 252, 0.35);
+}
+.btn-success {
+    background: linear-gradient(135deg, var(--accent-green-1), var(--accent-green-2));
+    box-shadow: 0 6px 16px rgba(56, 239, 125, 0.35);
+}
+.btn-warning {
+    background: linear-gradient(135deg, var(--accent-orange-1), var(--accent-orange-2));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(247, 151, 30, 0.35);
+}
+.btn-danger {
+    background: linear-gradient(135deg, var(--accent-pink-1), var(--accent-pink-2));
+    box-shadow: 0 6px 16px rgba(238, 9, 121, 0.35);
+}
+.btn-info {
+    background: linear-gradient(135deg, var(--accent-cyan-1), var(--accent-cyan-2));
+    box-shadow: 0 6px 16px rgba(91, 134, 229, 0.35);
+}
+.btn-secondary {
+    background: linear-gradient(135deg, #757f9a, #d7dde8);
+    color: #1b1f3b;
+}
+
+.btn-block {
+    border-radius: 10px;
+}
+
+/* ---------- Tables ---------- */
+.table thead th {
+    background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+    color: #fff;
+    border: none;
+    font-weight: 600;
+}
+.table-hover tbody tr {
+    transition: background 0.15s ease;
+}
+.table-hover tbody tr:hover {
+    background: rgba(37, 117, 252, 0.06);
+}
+.card .table {
+    margin-bottom: 0;
+}
+
+/* ---------- Forms ---------- */
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #e0e4ee;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-control:focus {
+    border-color: var(--brand-2);
+    box-shadow: 0 0 0 0.2rem rgba(37, 117, 252, 0.15);
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--soft-shadow);
+}
+.alert-success {
+    background: linear-gradient(135deg, var(--accent-green-1), var(--accent-green-2));
+    color: #fff;
+}
+.alert-danger {
+    background: linear-gradient(135deg, var(--accent-pink-1), var(--accent-pink-2));
+    color: #fff;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   Login page — full-screen gradient + glassy card
+   ============================================================ */
+body.login-page {
+    background: linear-gradient(135deg, var(--brand-1) 0%, var(--brand-2) 100%);
+    min-height: 100vh;
+}
+
+body.login-page .login-box {
+    margin-top: 9vh;
+    width: 400px;
+    max-width: 92%;
+}
+
+body.login-page .login-logo a {
+    color: #fff;
+    font-size: 2.4rem;
+    font-weight: 800;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+body.login-page .card {
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+body.login-page .login-card-body {
+    border-radius: 20px;
+    padding: 32px;
+}
+
+body.login-page .login-box-msg {
+    font-weight: 700;
+    color: #2b2f54;
+}
+
+body.login-page .input-group-text {
+    background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+    color: #fff;
+    border: none;
+}
+
+/* Animated entrance for the login card */
+@keyframes floatIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+body.login-page .login-box {
+    animation: floatIn 0.6s ease both;
+}
