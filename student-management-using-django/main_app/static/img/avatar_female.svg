@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Female avatar">
+  <defs>
+    <linearGradient id="fBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ee0979"/>
+      <stop offset="1" stop-color="#ff6a00"/>
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="80" fill="url(#fBg)"/>
+  <!-- shoulders -->
+  <path d="M30 150c0-27 22-46 50-46s50 19 50 46v10H30z" fill="#fff0f6"/>
+  <!-- hair back -->
+  <path d="M44 78c0-26 16-44 36-44s36 18 36 44c0 18-6 30-6 30l-8-6c2-8 2-18 2-24 0-18-10-28-24-28s-24 10-24 28c0 6 0 16 2 24l-8 6s-6-12-6-30z" fill="#5a2d1c"/>
+  <!-- neck -->
+  <rect x="68" y="92" width="24" height="22" rx="12" fill="#f3b9a3"/>
+  <!-- head -->
+  <circle cx="80" cy="70" r="30" fill="#ffd0c0"/>
+  <!-- hair fringe -->
+  <path d="M50 66c2-20 16-32 30-32s28 12 30 32c-8-10-14-14-30-14S58 56 50 66z" fill="#5a2d1c"/>
+  <!-- eyes -->
+  <circle cx="69" cy="70" r="3.2" fill="#3a2a1c"/>
+  <circle cx="91" cy="70" r="3.2" fill="#3a2a1c"/>
+  <!-- smile -->
+  <path d="M70 83c5 5 15 5 20 0" fill="none" stroke="#b23a5b" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

@@ -1,5 +1,6 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
+{% load avatar_tags %}
 {% block page_title %}{{page_title}}{% endblock page_title %}
 
 {% block content %}
@@ -32,15 +33,11 @@
                                     <td>{{ forloop.counter }}</td>
                                     <td>{{student.last_name}}, {{student.first_name}}</td>
                                     <td>{{student.email}}</td>
-                                    <td>{{student.gender}}</td>
+                                    <td>{{student.get_gender_display}}</td>
                                     <td>{{student.student.course.name}}</td>
                                     <td>
-                                        {% if student.profile_pic == ""  %}
-                                        No Image
-                                        {% else %}
-                                        <img class="img img-fluid mb-2" height="100" width="100"
-                                            src="{{student.profile_pic}}" alt="">
-                                        {% endif %}
+                                        <img class="img-circle img-fluid mb-2" height="64" width="64"
+                                            src="{% avatar_url student %}" alt="Avatar of {{ student.first_name }}">
                                     </td>
                                     
                                     <td><a href="{% url 'edit_student' student.student.id %}" class="btn btn-primary">Edit</a> -
