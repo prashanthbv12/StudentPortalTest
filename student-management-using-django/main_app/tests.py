@@ -1,3 +1,141 @@
+import datetime
+
 from django.test import TestCase
 
-# Create your tests here.
+from .models import (
+    Admin,
+    Attendance,
+    AttendanceReport,
+    Course,
+    CustomUser,
+    Session,
+    Staff,
+    Student,
+    Subject,
+)
+
+
+class CustomUserManagerTests(TestCase):
+    def test_create_user_defaults(self):
+        user = CustomUser.objects.create_user(
+            email="staff@example.com",
+            password="secret123",
+            first_name="Jane",
+            last_name="Doe",
+            gender="F",
+        )
+        self.assertEqual(user.email, "staff@example.com")
+        self.assertFalse(user.is_staff)
+        self.assertFalse(user.is_superuser)
+        # Password should be hashed, not stored in plaintext.
+        self.assertNotEqual(user.password, "secret123")
+        self.assertTrue(user.check_password("secret123"))
+
+    def test_create_superuser(self):
+        admin = CustomUser.objects.create_superuser(
+            email="admin@example.com",
+            password="rootpass",
+            first_name="Super",
+            last_name="Admin",
+            gender="M",
+        )
+        self.assertTrue(admin.is_staff)
+        self.assertTrue(admin.is_superuser)
+
+    def test_email_is_normalized(self):
+        user = CustomUser.objects.create_user(
+            email="user@EXAMPLE.COM",
+            password="pw",
+            first_name="A",
+            last_name="B",
+            gender="M",
+        )
+        # normalize_email lowercases the domain portion.
+        self.assertEqual(user.email, "user@example.com")
+
+
+class ProfileSignalTests(TestCase):
+    """The post_save signal should auto-create the matching profile row."""
+
+    def _make_user(self, user_type, email):
+        return CustomUser.objects.create_user(
+            email=email,
+            password="pw",
+            first_name="First",
+            last_name="Last",
+            gender="M",
+            user_type=user_type,
+        )
+
+    def test_hod_creates_admin_profile(self):
+        user = self._make_user(1, "hod@example.com")
+        self.assertTrue(Admin.objects.filter(admin=user).exists())
+
+    def test_staff_creates_staff_profile(self):
+        user = self._make_user(2, "staffprofile@example.com")
+        self.assertTrue(Staff.objects.filter(admin=user).exists())
+
+    def test_student_creates_student_profile(self):
+        user = self._make_user(3, "studentprofile@example.com")
+        self.assertTrue(Student.objects.filter(admin=user).exists())
+
+
+class ModelStrTests(TestCase):
+    def test_session_str(self):
+        session = Session.objects.create(
+            start_year=datetime.date(2024, 1, 1),
+            end_year=datetime.date(2025, 1, 1),
+        )
+        self.assertEqual(str(session), "From 2024-01-01 to 2025-01-01")
+
+    def test_course_str(self):
+        course = Course.objects.create(name="Mathematics")
+        self.assertEqual(str(course), "Mathematics")
+
+    def test_customuser_str(self):
+        user = CustomUser.objects.create_user(
+            email="strtest@example.com",
+            password="pw",
+            first_name="John",
+            last_name="Smith",
+            gender="M",
+        )
+        self.assertEqual(str(user), "Smith, John")
+
+
+class RelationshipTests(TestCase):
+    def test_attendance_report_chain(self):
+        session = Session.objects.create(
+            start_year=datetime.date(2024, 1, 1),
+            end_year=datetime.date(2025, 1, 1),
+        )
+        course = Course.objects.create(name="Physics")
+
+        staff_user = CustomUser.objects.create_user(
+            email="teacher@example.com", password="pw",
+            first_name="Tea", last_name="Cher", gender="F", user_type=2,
+        )
+        staff = staff_user.staff
+        staff.course = course
+        staff.save()
+
+        student_user = CustomUser.objects.create_user(
+            email="pupil@example.com", password="pw",
+            first_name="Pu", last_name="Pil", gender="M", user_type=3,
+        )
+        student = student_user.student
+        student.course = course
+        student.session = session
+        student.save()
+
+        subject = Subject.objects.create(name="Mechanics", staff=staff, course=course)
+        attendance = Attendance.objects.create(
+            session=session, subject=subject, date=datetime.date(2024, 6, 1)
+        )
+        report = AttendanceReport.objects.create(
+            student=student, attendance=attendance, status=True
+        )
+
+        self.assertTrue(report.status)
+        self.assertEqual(report.attendance.subject.name, "Mechanics")
+        self.assertEqual(report.student.course, course)
