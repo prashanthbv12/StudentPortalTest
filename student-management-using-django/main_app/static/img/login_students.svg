@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0fae8e"/><stop offset="1" stop-color="#11d27a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#sbg)"/>
+  <circle cx="380" cy="70" r="90" fill="#ffffff" opacity="0.08"/>
+  <circle cx="70" cy="280" r="70" fill="#ffffff" opacity="0.08"/>
+
+  <!-- three graduating students -->
+  <g>
+    <!-- student A -->
+    <g transform="translate(150,150)">
+      <circle cx="0" cy="0" r="34" fill="#ffe0bd"/>
+      <path d="M-40,-14 L0,-30 L40,-14 L0,2 Z" fill="#1b2a4a"/>            <!-- cap -->
+      <rect x="-3" y="-30" width="6" height="22" fill="#1b2a4a"/>
+      <circle cx="0" cy="-8" r="5" fill="#f5c542"/>                        <!-- tassel knot -->
+      <path d="M-34,46 a34,40 0 0 1 68,0 Z" fill="#2d3b66"/>               <!-- gown -->
+      <circle cx="-12" cy="-2" r="3" fill="#3a2b1a"/><circle cx="12" cy="-2" r="3" fill="#3a2b1a"/>
+      <path d="M-10,12 q10,8 20,0" stroke="#b5764a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- student B (center, taller) -->
+    <g transform="translate(240,128)">
+      <circle cx="0" cy="0" r="38" fill="#f6c9a8"/>
+      <path d="M-46,-16 L0,-34 L46,-16 L0,4 Z" fill="#101c38"/>
+      <rect x="-3" y="-34" width="6" height="24" fill="#101c38"/>
+      <circle cx="0" cy="-10" r="6" fill="#f5c542"/>
+      <path d="M-38,52 a38,46 0 0 1 76,0 Z" fill="#22305c"/>
+      <circle cx="-13" cy="-2" r="3.5" fill="#3a2b1a"/><circle cx="13" cy="-2" r="3.5" fill="#3a2b1a"/>
+      <path d="M-12,14 q12,10 24,0" stroke="#b5764a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- student C -->
+    <g transform="translate(330,150)">
+      <circle cx="0" cy="0" r="34" fill="#e8b48d"/>
+      <path d="M-40,-14 L0,-30 L40,-14 L0,2 Z" fill="#1b2a4a"/>
+      <rect x="-3" y="-30" width="6" height="22" fill="#1b2a4a"/>
+      <circle cx="0" cy="-8" r="5" fill="#f5c542"/>
+      <path d="M-34,46 a34,40 0 0 1 68,0 Z" fill="#2d3b66"/>
+      <circle cx="-12" cy="-2" r="3" fill="#3a2b1a"/><circle cx="12" cy="-2" r="3" fill="#3a2b1a"/>
+      <path d="M-10,12 q10,8 20,0" stroke="#b5764a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- thrown caps -->
+  <g fill="#101c38">
+    <path d="M90,60 l24,-9 l24,9 l-24,9 Z"/><rect x="111" y="49" width="6" height="6"/>
+    <path d="M360,46 l22,-8 l22,8 l-22,8 Z"/><rect x="379" y="36" width="6" height="6"/>
+  </g>
+</svg>
