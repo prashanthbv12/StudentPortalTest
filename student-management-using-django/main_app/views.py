@@ -1,4 +1,5 @@
 import json
+import random
 import requests
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
@@ -12,6 +13,14 @@ from .models import Attendance, Session, Subject
 # Create your views here.
 
 
+def _new_captcha(request):
+    """Generate a fresh arithmetic captcha and stash the answer in the session."""
+    a = random.randint(1, 9)
+    b = random.randint(1, 9)
+    request.session['captcha_answer'] = a + b
+    return {'a': a, 'b': b}
+
+
 def login_page(request):
     if request.user.is_authenticated:
         if request.user.user_type == '1':
@@ -20,33 +29,27 @@ def login_page(request):
             return redirect(reverse("staff_home"))
         else:
             return redirect(reverse("student_home"))
-    return render(request, 'main_app/login.html')
+    return render(request, 'main_app/login.html', {'captcha': _new_captcha(request)})
 
 
 def doLogin(request, **kwargs):
     if request.method != 'POST':
         return HttpResponse("<h4>Denied</h4>")
     else:
-        #Google recaptcha
-        captcha_token = request.POST.get('g-recaptcha-response')
-        captcha_url = "https://www.google.com/recaptcha/api/siteverify"
-        # captcha_key = "6LfswtgZAAAAABX9gbLqe-d97qE2g1JP8oUYritJ"
-        captcha_key = "6LeUj_8rAAAAAJ9dqaEVy0bHlBzsEF1R_tq8Sni6"
-        data = {
-            'secret': captcha_key,
-            'response': captcha_token
-        }
-        # Make request
-        #try:
-        #    captcha_server = requests.post(url=captcha_url, data=data)
-        #    response = json.loads(captcha_server.text)
-        #    if response['success'] == False:
-        #        messages.error(request, 'Invalid Captcha. Try Again')
-        #        return redirect('/')
-        #except:
-        #messages.error(request, 'Captcha could not be verified. Try Again')
-        #return redirect('/')
-        
+        # Verify the self-contained arithmetic captcha (no external service so
+        # logins work offline / behind a firewall).
+        expected = request.session.get('captcha_answer')
+        provided = request.POST.get('captcha')
+        try:
+            captcha_ok = expected is not None and int(provided) == int(expected)
+        except (TypeError, ValueError):
+            captcha_ok = False
+        # Burn the answer so each captcha can only be used once.
+        request.session.pop('captcha_answer', None)
+        if not captcha_ok:
+            messages.error(request, "Incorrect captcha answer. Please try again.")
+            return redirect("/")
+
         #Authenticate
         user = EmailBackend.authenticate(request, username=request.POST.get('email'), password=request.POST.get('password'))
         if user != None:

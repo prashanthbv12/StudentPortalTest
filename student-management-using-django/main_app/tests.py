@@ -1,5 +1,6 @@
 import datetime
 
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.test import Client, TestCase
 from django.urls import reverse
@@ -16,6 +17,7 @@ from .models import (
     Student,
     Subject,
 )
+from .validators import validate_password_strength
 
 
 class CustomUserManagerTests(TestCase):
@@ -216,3 +218,84 @@ class StaffRatingTests(TestCase):
 
         self.student.refresh_from_db()
         self.assertEqual(self.student.favourite_staff, self.staff)
+
+
+class PasswordStandardTests(TestCase):
+    """Passwords must be >= 8 chars and contain a special character."""
+
+    def test_too_short_rejected(self):
+        with self.assertRaises(ValidationError):
+            validate_password_strength("Ab1!")
+
+    def test_no_special_char_rejected(self):
+        with self.assertRaises(ValidationError):
+            validate_password_strength("abcdefgh")
+
+    def test_valid_password_accepted(self):
+        # Should not raise.
+        self.assertEqual(validate_password_strength("Valid123!"), "Valid123!")
+
+
+class LoginCaptchaTests(TestCase):
+    """The arithmetic captcha must gate the login form.
+
+    The answer is seeded directly into the session (the same place
+    login_page stores it) rather than GET-ing the login template — that
+    keeps these tests focused on the gate logic and avoids the test
+    client's template-context copy, which is brittle on some Python builds.
+    """
+
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(
+            email="captchaadmin@example.com", password="Admin123!",
+            first_name="Cap", last_name="Admin", gender="M", user_type=1,
+        )
+
+    def _seed_captcha(self, client, answer):
+        session = client.session
+        session["captcha_answer"] = answer
+        session.save()
+
+    def test_correct_captcha_logs_in(self):
+        client = Client()
+        self._seed_captcha(client, 7)
+        response = client.post(reverse("user_login"), {
+            "email": "captchaadmin@example.com",
+            "password": "Admin123!",
+            "captcha": "7",
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("_auth_user_id", client.session)
+
+    def test_wrong_captcha_blocks_login(self):
+        client = Client()
+        self._seed_captcha(client, 7)
+        response = client.post(reverse("user_login"), {
+            "email": "captchaadmin@example.com",
+            "password": "Admin123!",
+            "captcha": "8",
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertNotIn("_auth_user_id", client.session)
+
+    def test_missing_captcha_blocks_login(self):
+        client = Client()
+        self._seed_captcha(client, 7)
+        client.post(reverse("user_login"), {
+            "email": "captchaadmin@example.com",
+            "password": "Admin123!",
+        })
+        self.assertNotIn("_auth_user_id", client.session)
+
+    def test_captcha_is_single_use(self):
+        # A correct captcha must not be replayable for a second login.
+        client = Client()
+        self._seed_captcha(client, 7)
+        client.post(reverse("user_login"), {
+            "email": "captchaadmin@example.com", "password": "Admin123!", "captcha": "7",
+        })
+        client.logout()
+        response = client.post(reverse("user_login"), {
+            "email": "captchaadmin@example.com", "password": "Admin123!", "captcha": "7",
+        })
+        self.assertNotIn("_auth_user_id", client.session)

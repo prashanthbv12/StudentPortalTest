@@ -29,3 +29,68 @@
         </button>
     </div>
 </form>
+
+{# ---------------------------------------------------------------------- #}
+{# The raw <input type="file"> renders the browser's grey "Choose File"   #}
+{# button, which clashes with the gradient theme. Wrap each file input in #}
+{# Bootstrap's custom-file control and show the chosen filename so the    #}
+{# upload field matches the rest of the UI. Runs once per form render.    #}
+{# ---------------------------------------------------------------------- #}
+<style>
+    .themed-file { position: relative; display: block; width: 100%; }
+    .themed-file > input[type="file"] {
+        position: absolute; left: 0; top: 0;
+        width: 100%; height: 100%;
+        opacity: 0; cursor: pointer; z-index: 2;
+    }
+    .themed-file .themed-file-box {
+        display: flex; align-items: center;
+        border: 1px solid #ced4da; border-radius: 6px;
+        overflow: hidden; background: #fff;
+    }
+    .themed-file .themed-file-btn {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: #fff; font-weight: 600;
+        padding: 8px 18px; white-space: nowrap;
+    }
+    .themed-file .themed-file-name {
+        padding: 8px 14px; color: #6c757d;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+</style>
+<script>
+    (function () {
+        document.querySelectorAll('input[type="file"]').forEach(function (input) {
+            if (input.dataset.themed) return;          // guard against double-wrap
+            input.dataset.themed = "1";
+
+            var wrap = document.createElement('label');
+            wrap.className = 'themed-file mb-0';
+
+            var box = document.createElement('span');
+            box.className = 'themed-file-box';
+
+            var btn = document.createElement('span');
+            btn.className = 'themed-file-btn';
+            btn.innerHTML = '<i class="fas fa-upload mr-2"></i>Choose File';
+
+            var name = document.createElement('span');
+            name.className = 'themed-file-name';
+            name.textContent = 'No file chosen';
+
+            box.appendChild(btn);
+            box.appendChild(name);
+
+            // Move the real input inside the wrapper (kept transparent on top).
+            input.parentNode.insertBefore(wrap, input);
+            wrap.appendChild(input);
+            wrap.appendChild(box);
+
+            input.addEventListener('change', function () {
+                name.textContent = input.files && input.files.length
+                    ? input.files[0].name
+                    : 'No file chosen';
+            });
+        });
+    })();
+</script>

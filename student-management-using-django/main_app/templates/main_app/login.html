@@ -40,6 +40,51 @@
       margin-top: 80px;
       padding: 24px;
     }
+
+    /* ---- Fancy login backdrop ---- */
+    body.login-page {
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(106,17,203,0.78) 0%, rgba(37,117,252,0.78) 100%),
+        url("{% static 'img/login_campus.svg' %}") center / cover no-repeat fixed;
+    }
+    /* floating photo tiles behind the card to evoke campus life */
+    .campus-collage {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+    }
+    .campus-collage span {
+      position: absolute; border-radius: 16px;
+      background-size: cover; background-position: center;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+      opacity: 0.85; filter: saturate(1.05);
+      animation: tileFloat 9s ease-in-out infinite;
+    }
+    .campus-collage span:nth-child(1){ width:240px;height:160px; top:14%; left:6%;
+      background-image:url("{% static 'img/login_campus.svg' %}"); animation-delay:0s; }
+    .campus-collage span:nth-child(2){ width:200px;height:140px; bottom:12%; left:10%;
+      background:linear-gradient(135deg,#11998e,#38ef7d); animation-delay:1.2s; }
+    .campus-collage span:nth-child(3){ width:220px;height:150px; top:18%; right:8%;
+      background:linear-gradient(135deg,#f7971e,#ffd200); animation-delay:0.6s; }
+    .campus-collage span:nth-child(4){ width:190px;height:130px; bottom:14%; right:11%;
+      background:linear-gradient(135deg,#ee0979,#ff6a00); animation-delay:1.8s; }
+    .campus-collage span::after {
+      content: attr(data-label);
+      position:absolute; left:0; right:0; bottom:0;
+      padding:6px 10px; font-size:12px; font-weight:700; color:#fff;
+      background:linear-gradient(transparent, rgba(0,0,0,0.55));
+      border-bottom-left-radius:16px; border-bottom-right-radius:16px;
+    }
+    @keyframes tileFloat {
+      0%,100% { transform: translateY(0) rotate(-1deg); }
+      50%     { transform: translateY(-16px) rotate(1deg); }
+    }
+    .login-box { position: relative; z-index: 2; }
+    .captcha-question {
+      font-weight: 700; color: #2b2f54;
+      background: #eef2ff; border: 1px solid #c7d2fe;
+      border-radius: 8px; padding: 8px 12px; min-width: 92px; text-align: center;
+    }
+    @media (max-width: 768px) { .campus-collage { display:none; } }
   </style>
     <!-- Tell the browser to be responsive to screen width -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -62,6 +107,13 @@
 </head>
 
 <body class="hold-transition login-page">
+  <!-- decorative campus/lab/student tiles floating behind the card -->
+  <div class="campus-collage" aria-hidden="true">
+    <span data-label="Campus"></span>
+    <span data-label="Students"></span>
+    <span data-label="Labs"></span>
+    <span data-label="Library"></span>
+  </div>
   <header>
     <a href="https://idp.bits-pilani.ac.in/idp/Authn/UserPassword" target="_blank" rel="noopener">
       <img src="https://idp-static.wilp-connect.net/idp/login_files/img/logo.webp" alt="BITS Logo" class="page-logo">
@@ -107,8 +159,13 @@
                         </div>
                     </div>
                     <div class="input-group mb-3">
-                        <div class="g-recaptcha" data-sitekey="6LeUj_8rAAAAAPQfIjmaqaRTiyuaIGt9oHLU3g-Z"></div>
-
+                        <div class="input-group-prepend">
+                            <span class="captcha-question d-flex align-items-center">
+                                {{ captcha.a }} + {{ captcha.b }} = ?
+                            </span>
+                        </div>
+                        <input required type="number" name="captcha" class="form-control"
+                               placeholder="Answer the captcha" autocomplete="off">
                     </div>
                     <div class="row">
                         <div class="col-8">

@@ -2,6 +2,7 @@ from django import forms
 from django.forms.widgets import DateInput, TextInput
 
 from .models import *
+from .validators import validate_password_strength
 
 
 class FormSettings(forms.ModelForm):
@@ -34,6 +35,14 @@ class CustomUserForm(FormSettings):
                 self.fields[field].initial = instance.get(field)
             if self.instance.pk is not None:
                 self.fields['password'].widget.attrs['placeholder'] = "Fill this only if you wish to update password"
+
+    def clean_password(self, *args, **kwargs):
+        password = self.cleaned_data.get('password')
+        # Password is optional on edit (blank means "keep current"); only
+        # enforce the strength standard when a value was actually entered.
+        if password:
+            validate_password_strength(password)
+        return password
 
     def clean_email(self, *args, **kwargs):
         formEmail = self.cleaned_data['email'].lower()
