@@ -83,7 +83,7 @@ def student_view_attendance(request):
                 json_data.append(data)
             return JsonResponse(json.dumps(json_data), safe=False)
         except Exception as e:
-            return None
+            return JsonResponse(json.dumps([]), safe=False)
 
 
 def student_apply_leave(request):
@@ -205,3 +205,52 @@ def student_view_result(request):
         'page_title': "View Results"
     }
     return render(request, "student_template/student_view_result.html", context)
+
+
+def student_rate_staff(request):
+    student = get_object_or_404(Student, admin=request.user)
+    # A student can only rate staff who teach their course.
+    staff_qs = Staff.objects.filter(course=student.course)
+
+    if request.method == 'POST':
+        favourite_id = request.POST.get('favourite')
+        favourite = None
+        for member in staff_qs:
+            raw_rating = request.POST.get('rating_{}'.format(member.id))
+            comment = (request.POST.get('comment_{}'.format(member.id)) or "").strip()
+            try:
+                rating = int(raw_rating) if raw_rating else 0
+            except (TypeError, ValueError):
+                rating = 0
+            rating = max(0, min(rating, 5))  # clamp to 0..5
+            # Only store a row if the student actually rated or commented.
+            if rating == 0 and not comment:
+                continue
+            StaffRating.objects.update_or_create(
+                student=student,
+                staff=member,
+                defaults={'rating': rating, 'comment': comment},
+            )
+            if str(member.id) == str(favourite_id):
+                favourite = member
+        if str(favourite_id) in [str(m.id) for m in staff_qs]:
+            student.favourite_staff = favourite
+            student.save(update_fields=['favourite_staff'])
+        messages.success(request, "Your ratings have been saved.")
+        return redirect(reverse('student_rate_staff'))
+
+    existing = {r.staff_id: r for r in StaffRating.objects.filter(student=student)}
+    rows = []
+    for member in staff_qs:
+        record = existing.get(member.id)
+        rows.append({
+            'staff': member,
+            'rating': record.rating if record else 0,
+            'comment': record.comment if record else "",
+        })
+    context = {
+        'rows': rows,
+        'favourite_id': student.favourite_staff_id,
+        'page_title': "Rate Staff",
+    }
+    return render(request, "student_template/student_rate_staff.html", context)

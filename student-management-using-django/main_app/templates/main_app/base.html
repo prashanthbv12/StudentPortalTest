@@ -56,6 +56,14 @@
                              style="height:40px; width:auto;">
                     </a>
                 </li>
+                {% if request.user.is_authenticated %}
+                <li class="nav-item">
+                    <a href="{% url 'user_logout' %}" class="nav-link"
+                       onclick="return confirm('Your session would be terminated.\n\nProceed?')">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+                {% endif %}
             </ul>
         </nav>
         <!-- Main Sidebar Container -->

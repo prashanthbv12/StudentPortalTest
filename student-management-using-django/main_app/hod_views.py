@@ -527,7 +527,7 @@ def get_admin_attendance(request):
             json_data.append(data)
         return JsonResponse(json.dumps(json_data), safe=False)
     except Exception as e:
-        return None
+        return JsonResponse(json.dumps([]), safe=False)
 
 
 def admin_view_profile(request):

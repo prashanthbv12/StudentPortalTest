@@ -1,6 +1,8 @@
 import datetime
 
-from django.test import TestCase
+from django.db import IntegrityError, transaction
+from django.test import Client, TestCase
+from django.urls import reverse
 
 from .models import (
     Admin,
@@ -10,6 +12,7 @@ from .models import (
     CustomUser,
     Session,
     Staff,
+    StaffRating,
     Student,
     Subject,
 )
@@ -139,3 +142,77 @@ class RelationshipTests(TestCase):
         self.assertTrue(report.status)
         self.assertEqual(report.attendance.subject.name, "Mechanics")
         self.assertEqual(report.student.course, course)
+
+
+class StaffRatingTests(TestCase):
+    """Students picking a favourite staff member and rating staff."""
+
+    def setUp(self):
+        self.course = Course.objects.create(name="Chemistry")
+
+        staff_user = CustomUser.objects.create_user(
+            email="ratedteacher@example.com", password="pw",
+            first_name="Rita", last_name="Teach", gender="F", user_type=2,
+        )
+        self.staff = staff_user.staff
+        self.staff.course = self.course
+        self.staff.save()
+
+        self.student_user = CustomUser.objects.create_user(
+            email="ratingstudent@example.com", password="pw",
+            first_name="Sam", last_name="Pupil", gender="M", user_type=3,
+        )
+        self.student = self.student_user.student
+        self.student.course = self.course
+        self.student.save()
+
+    def test_create_rating(self):
+        rating = StaffRating.objects.create(
+            student=self.student, staff=self.staff, rating=4, comment="Clear lectures."
+        )
+        self.assertEqual(rating.rating, 4)
+        self.assertEqual(rating.staff, self.staff)
+        self.assertEqual(str(rating), "Pupil, Sam rated Teach Rita : 4")
+
+    def test_rating_unique_per_student_staff(self):
+        StaffRating.objects.create(student=self.student, staff=self.staff, rating=3)
+        # A second rating for the same (student, staff) pair must be rejected.
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                StaffRating.objects.create(student=self.student, staff=self.staff, rating=5)
+
+    def test_favourite_staff_persists(self):
+        self.student.favourite_staff = self.staff
+        self.student.save()
+        refreshed = Student.objects.get(pk=self.student.pk)
+        self.assertEqual(refreshed.favourite_staff, self.staff)
+
+    def test_favourite_staff_set_null_on_staff_delete(self):
+        self.student.favourite_staff = self.staff
+        self.student.save()
+        # Deleting the staff's user cascades to Staff; favourite_staff should null out,
+        # not cascade-delete the student.
+        self.staff.admin.delete()
+        refreshed = Student.objects.get(pk=self.student.pk)
+        self.assertIsNone(refreshed.favourite_staff)
+
+    def test_rate_staff_view_saves_rating_and_favourite(self):
+        client = Client()
+        client.force_login(self.student_user)
+        response = client.post(
+            reverse("student_rate_staff"),
+            {
+                "rating_{}".format(self.staff.id): "5",
+                "comment_{}".format(self.staff.id): "Excellent mentor.",
+                "favourite": str(self.staff.id),
+            },
+        )
+        # View redirects back on success.
+        self.assertEqual(response.status_code, 302)
+
+        rating = StaffRating.objects.get(student=self.student, staff=self.staff)
+        self.assertEqual(rating.rating, 5)
+        self.assertEqual(rating.comment, "Excellent mentor.")
+
+        self.student.refresh_from_db()
+        self.assertEqual(self.student.favourite_staff, self.staff)

@@ -28,6 +28,7 @@ from main_app.models import (
     LeaveReportStudent,
     Session,
     Staff,
+    StaffRating,
     Student,
     StudentResult,
     Subject,
@@ -36,12 +37,26 @@ from main_app.models import (
 DEFAULT_PASSWORD = "Password123"
 PLACEHOLDER_PIC = "media/default.png"
 
-COURSES = ["Computer Science", "Mechanical Engineering", "Business Administration"]
+COURSES = [
+    "Computer Science",
+    "Mechanical Engineering",
+    "Business Administration",
+    "Electrical Engineering",
+    "Civil Engineering",
+    "Economics",
+    "Psychology",
+    "Data Science",
+]
 
 SUBJECTS_BY_COURSE = {
     "Computer Science": ["Algorithms", "Databases", "Operating Systems", "Web Development"],
     "Mechanical Engineering": ["Thermodynamics", "Fluid Mechanics", "Machine Design"],
     "Business Administration": ["Marketing", "Accounting", "Organisational Behaviour"],
+    "Electrical Engineering": ["Circuit Theory", "Signals & Systems", "Power Electronics"],
+    "Civil Engineering": ["Structural Analysis", "Geotechnics", "Surveying"],
+    "Economics": ["Microeconomics", "Macroeconomics", "Econometrics"],
+    "Psychology": ["Cognitive Psychology", "Social Psychology", "Research Methods"],
+    "Data Science": ["Statistics", "Machine Learning", "Data Visualisation"],
 }
 
 FIRST_NAMES = [
@@ -83,6 +98,7 @@ class Command(BaseCommand):
         students = self._create_students(courses, sessions, options["students"])
         self._create_attendance(subjects, sessions, students)
         self._create_results(subjects, students)
+        self._create_ratings(staff, students)
         self._create_leave_and_feedback(staff, students)
 
         self.stdout.write(self.style.SUCCESS("\nDemo data created successfully."))
@@ -108,6 +124,7 @@ class Command(BaseCommand):
         # Deleting the CustomUsers cascades to Staff/Student/Admin profiles
         # and their dependent attendance, results, leave and feedback rows.
         CustomUser.objects.filter(is_superuser=False).delete()
+        StaffRating.objects.all().delete()
         Subject.objects.all().delete()
         Course.objects.all().delete()
         Session.objects.all().delete()
@@ -252,6 +269,31 @@ class Command(BaseCommand):
                 if created:
                     result_count += 1
         self.stdout.write("Created {} student results.".format(result_count))
+
+    def _create_ratings(self, staff, students):
+        rating_count = 0
+        for student in students:
+            # Staff who teach this student's course are the ones they can rate.
+            cohort_staff = [m for m in staff if m.course_id == student.course_id]
+            if not cohort_staff:
+                continue
+            # Pick a favourite among them.
+            favourite = random.choice(cohort_staff)
+            if student.favourite_staff_id != favourite.id:
+                student.favourite_staff = favourite
+                student.save(update_fields=["favourite_staff"])
+            for member in cohort_staff:
+                _, created = StaffRating.objects.get_or_create(
+                    student=student,
+                    staff=member,
+                    defaults={
+                        "rating": random.randint(3, 5),
+                        "comment": "Great teaching." if member.id == favourite.id else "",
+                    },
+                )
+                if created:
+                    rating_count += 1
+        self.stdout.write("Created {} staff ratings.".format(rating_count))
 
     def _create_leave_and_feedback(self, staff, students):
         for member in staff[:2]:

@@ -112,6 +112,164 @@
             <!-- right col -->
         </div>
         <!-- /.row (main row) -->
+
+        <!-- ===================== Quick Links ===================== -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card card-secondary">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-bolt mr-2"></i>Quick Links</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6 col-md-2 mb-2">
+                                <a href="{% url 'add_student' %}" class="btn btn-primary btn-block">
+                                    <i class="fas fa-user-plus"></i><br>Add Student
+                                </a>
+                            </div>
+                            <div class="col-6 col-md-2 mb-2">
+                                <a href="{% url 'add_staff' %}" class="btn btn-primary btn-block">
+                                    <i class="fas fa-chalkboard-teacher"></i><br>Add Staff
+                                </a>
+                            </div>
+                            <div class="col-6 col-md-2 mb-2">
+                                <a href="{% url 'add_subject' %}" class="btn btn-primary btn-block">
+                                    <i class="fas fa-book"></i><br>Add Subject
+                                </a>
+                            </div>
+                            <div class="col-6 col-md-2 mb-2">
+                                <a href="{% url 'add_course' %}" class="btn btn-primary btn-block">
+                                    <i class="fas fa-graduation-cap"></i><br>Add Course
+                                </a>
+                            </div>
+                            <div class="col-6 col-md-2 mb-2">
+                                <a href="{% url 'admin_view_attendance' %}" class="btn btn-primary btn-block">
+                                    <i class="fas fa-clipboard-check"></i><br>Attendance
+                                </a>
+                            </div>
+                            <div class="col-6 col-md-2 mb-2">
+                                <a href="{% url 'admin_notify_student' %}" class="btn btn-primary btn-block">
+                                    <i class="fas fa-bell"></i><br>Notify
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== News & Events ===================== -->
+        <div class="row">
+            <!-- College News -->
+            <div class="col-md-6">
+                <div class="card card-outline card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-university mr-2"></i>College News</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <span class="badge badge-primary mr-2">New</span>
+                                Annual Tech Fest <b>“Innovate 2026”</b> scheduled for August 12.
+                            </li>
+                            <li class="list-group-item">
+                                New Data Science lab inaugurated in Block C.
+                            </li>
+                            <li class="list-group-item">
+                                Semester results published — view in the Results section.
+                            </li>
+                            <li class="list-group-item">
+                                Guest lecture on “AI in Education” by Prof. R. Mehta this Friday.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Latest Global News -->
+            <div class="col-md-6">
+                <div class="card card-outline card-info">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-globe mr-2"></i>Latest Global News</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Global markets rally on strong technology earnings.</li>
+                            <li class="list-group-item">New AI model sets record on reasoning benchmarks.</li>
+                            <li class="list-group-item">UN summit announces expanded education funding.</li>
+                            <li class="list-group-item">Breakthrough in renewable battery storage announced.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Upcoming Events -->
+            <div class="col-md-6">
+                <div class="card card-outline card-success">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-calendar-day mr-2"></i>Upcoming Events</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Mid-Semester Examinations</span><span class="badge badge-success">Jul 05</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Sports Day</span><span class="badge badge-success">Jul 20</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Parent–Teacher Meeting</span><span class="badge badge-success">Aug 02</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Tech Fest “Innovate 2026”</span><span class="badge badge-success">Aug 12</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Holidays & Notices -->
+            <div class="col-md-6">
+                <div class="card card-outline card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-bullhorn mr-2"></i>Holidays &amp; Notices</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Independence Day — Holiday</span><span class="badge badge-warning">Aug 15</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Library closed for stock-taking</span><span class="badge badge-warning">Jul 10</span>
+                            </li>
+                            <li class="list-group-item">
+                                <b>Notice:</b> Fee payment deadline extended to month-end.
+                            </li>
+                            <li class="list-group-item">
+                                <b>Notice:</b> Update your profile photo from View/Edit Profile.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== Quote of the Day ===================== -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card bg-gradient-primary">
+                    <div class="card-body text-center">
+                        <blockquote class="mb-0" style="font-size: 1.1rem; font-style: italic;">
+                            “Education is the most powerful weapon which you can use to change the world.”
+                            <footer class="mt-2" style="color: rgba(255,255,255,0.85);">— Nelson Mandela</footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div><!-- /.container-fluid -->
 </section>
 {% endblock content %}

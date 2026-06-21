@@ -68,7 +68,7 @@ def get_students(request):
             student_data.append(data)
         return JsonResponse(json.dumps(student_data), content_type='application/json', safe=False)
     except Exception as e:
-        return e
+        return JsonResponse(json.dumps([]), content_type='application/json', safe=False)
 
 
 
@@ -98,7 +98,7 @@ def save_attendance(request):
                 attendance_report.save()
 
     except Exception as e:
-        return None
+        return HttpResponse("Error")
 
     return HttpResponse("OK")
 
@@ -130,7 +130,7 @@ def get_student_attendance(request):
             student_data.append(data)
         return JsonResponse(json.dumps(student_data), content_type='application/json', safe=False)
     except Exception as e:
-        return e
+        return JsonResponse(json.dumps([]), content_type='application/json', safe=False)
 
 
 @csrf_exempt

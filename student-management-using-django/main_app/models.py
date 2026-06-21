@@ -78,6 +78,13 @@ class Student(models.Model):
     admin = models.OneToOneField(CustomUser, on_delete=models.CASCADE)
     course = models.ForeignKey(Course, on_delete=models.DO_NOTHING, null=True, blank=False)
     session = models.ForeignKey(Session, on_delete=models.DO_NOTHING, null=True)
+    favourite_staff = models.ForeignKey(
+        "Staff",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="favourited_by",
+    )
 
     def __str__(self):
         return self.admin.last_name + ", " + self.admin.first_name
@@ -173,6 +180,21 @@ class StudentResult(models.Model):
     exam = models.FloatField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class StaffRating(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    staff = models.ForeignKey(Staff, on_delete=models.CASCADE)
+    rating = models.PositiveSmallIntegerField(default=0)  # 1..5, 0 means unrated
+    comment = models.TextField(blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = ("student", "staff")
+
+    def __str__(self):
+        return "{} rated {} : {}".format(self.student, self.staff, self.rating)
 
 
 @receiver(post_save, sender=CustomUser)

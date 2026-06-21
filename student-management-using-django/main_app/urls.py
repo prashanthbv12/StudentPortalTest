@@ -129,5 +129,7 @@ urlpatterns = [
          name="student_view_notification"),
     path('student/view/result/', student_views.student_view_result,
          name='student_view_result'),
+    path('student/rate/staff/', student_views.student_rate_staff,
+         name='student_rate_staff'),
 
 ]

@@ -87,7 +87,7 @@ def get_attendance(request):
             attendance_list.append(data)
         return JsonResponse(json.dumps(attendance_list), safe=False)
     except Exception as e:
-        return None
+        return JsonResponse(json.dumps([]), safe=False)
 
 
 def showFirebaseJS(request):
